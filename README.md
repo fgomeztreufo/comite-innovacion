@@ -12,6 +12,19 @@ npm run dev      # http://localhost:3000
 npm run lint && npm run build
 ```
 
+## Acceso con Google (sólo cuentas de SOHO)
+El portal exige iniciar sesión con Google y sólo deja pasar correos de los dominios permitidos.
+El nombre con el que se vota sale de la cuenta de Google y cada persona sólo puede guardar sus propios votos.
+1. En Google Cloud Console > APIs y servicios > Credenciales, crea un **ID de cliente OAuth** de tipo
+   "Aplicación web". En "Orígenes autorizados de JavaScript" agrega `http://localhost:3000` y la URL
+   de Vercel (y el dominio propio, si lo hay). No se necesitan URI de redirección.
+2. En Vercel > Settings > Environment Variables define `GOOGLE_CLIENT_ID`, `AUTH_SECRET`
+   (`openssl rand -base64 32`) y `ALLOWED_EMAIL_DOMAINS` (por ejemplo `soho.cl`). Luego redespliega.
+3. Por defecto sólo entran cuentas de Google Workspace de ese dominio. Si SOHO no usa Workspace,
+   define `AUTH_REQUIRE_HD=false`.
+Sin esta configuración, producción rechaza todos los accesos. Con `npm run dev` y sin variables, la app
+queda abierta y el nombre se escribe a mano, para poder probar en local. La sesión dura 7 días.
+
 ## Cómo se vota
 
 - Escala 1 a 5: 1 No avanza, 2 Interesante, 3 Relevante, 4 Alta prioridad, 5 Top.
@@ -30,7 +43,7 @@ Hay dos formas de consolidar al comité:
 2. **Manual.** Cada integrante descarga su JSON en "Ranking y exportación" y quien coordina lo importa
    con "Importar JSON". La fusión conserva el voto más reciente por persona y propuesta.
 
-Nota: el nombre del votante es autodeclarado y la URL no tiene login. Compártela sólo con el comité.
+Nota: con el acceso de Google configurado, el nombre del votante sale de la cuenta y no se puede cambiar.
 
 ## Exportar a Google Sheets
 

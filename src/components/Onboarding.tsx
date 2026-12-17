@@ -79,22 +79,22 @@ const PASOS: Paso[] = [
     ),
   },
   {
-    eyebrow: "Tu nombre",
+    eyebrow: "Tu cuenta",
     titulo: (
       <>
-        Identifícate <em>para votar</em>
+        Ya estás <em>identificado</em>
       </>
     ),
     cuerpo: (
       <>
         <p>
-          Arriba, junto al logo, escribe tu nombre y entra. Con él se guardan tus votos y se arma
-          el ranking del comité.
+          Entraste con tu cuenta de Google de SOHO. Arriba, junto a “Votando como”, aparece tu
+          nombre: con él se guardan tus votos y se arma el ranking del comité.
         </p>
         <ul className="mt-3 list-disc space-y-1.5 pl-5">
-          <li>Usa siempre el mismo nombre, con la misma ortografía.</li>
-          <li>Puedes cambiarlo cuando quieras con el enlace “Cambiar”.</li>
-          <li>El nombre es autodeclarado: no hay contraseña. Comparte el enlace sólo con el comité.</li>
+          <li>No tienes que escribir tu nombre ni elegirlo: viene de tu cuenta.</li>
+          <li>Tus votos quedan a tu nombre y nadie más puede votar por ti.</li>
+          <li>Si usas un computador compartido, cierra la sesión con “Cerrar sesión” al terminar.</li>
         </ul>
       </>
     ),

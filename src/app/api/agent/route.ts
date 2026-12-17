@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import { PROPUESTAS } from "@/data/propuestas";
+import { autorizarApi } from "@/lib/auth";
 import { construirPromptSistema, responder, type AgentContext } from "@/lib/agent";
 import { limpiarVotante, validarVoto } from "@/lib/votes";
 import type { VotoRegistro } from "@/lib/types";
@@ -21,6 +22,8 @@ function proveedorConfigurado(): Proveedor {
 /** Informa qué motor está activo, sin exponer ninguna clave. */
 export async function GET() {
   await connection();
+  const auth = await autorizarApi();
+  if (auth instanceof Response) return auth;
   return Response.json({ motor: proveedorConfigurado() });
 }
 
@@ -110,6 +113,8 @@ function leerHistorial(raw: unknown): Mensaje[] {
 }
 
 export async function POST(request: Request) {
+  const auth = await autorizarApi();
+  if (auth instanceof Response) return auth;
   let body: unknown;
   try {
     body = await request.json();
@@ -134,7 +139,11 @@ export async function POST(request: Request) {
   const ctx: AgentContext = {
     propuestas: PROPUESTAS,
     votos,
-    votante: typeof b.votante === "string" ? limpiarVotante(b.votante) : undefined,
+    votante: auth.usuario
+      ? limpiarVotante(auth.usuario.nombre)
+      : typeof b.votante === "string"
+        ? limpiarVotante(b.votante)
+        : undefined,
   };
 
   const proveedor = proveedorConfigurado();

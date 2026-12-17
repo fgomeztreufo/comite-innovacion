@@ -23,9 +23,24 @@ type Vista = "votar" | "ranking";
 
 const INTERVALO_SYNC_MS = 8000;
 
-export default function ComiteApp() {
+interface Props {
+  /** Persona autenticada con Google. `null` sólo en `next dev` sin configurar el acceso. */
+  usuario: { nombre: string; email: string } | null;
+}
+
+async function cerrarSesion() {
+  try {
+    await fetch("/api/auth/logout", { method: "POST" });
+  } finally {
+    window.location.reload();
+  }
+}
+
+export default function ComiteApp({ usuario }: Props) {
   const votos = useVotos();
-  const votante = useVotante();
+  const votanteManual = useVotante();
+  // Con sesión, el nombre viene de la cuenta de Google y no se puede cambiar.
+  const votante = usuario ? usuario.nombre : votanteManual;
   const sync = useEstadoSync();
   const [vista, setVista] = useState<Vista>("votar");
   const [filtro, setFiltro] = useState<Filtro>("pre");
@@ -137,7 +152,23 @@ export default function ComiteApp() {
               <button type="button" onClick={() => setGuiaManual(true)} className="btn-o btn-sm">
                 Guía
               </button>
-              <VoterSelector votante={votante} conocidos={conocidos} />
+              {usuario ? (
+                <div className="flex flex-wrap items-center gap-2 text-sm">
+                  <span className="font-mono text-xs text-muted">Votando como</span>
+                  <span className="tag !bg-lima font-semibold" title={usuario.email}>
+                    {usuario.nombre}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void cerrarSesion()}
+                    className="font-mono text-xs text-black underline underline-offset-2 hover:bg-lima"
+                  >
+                    Cerrar sesión
+                  </button>
+                </div>
+              ) : (
+                <VoterSelector votante={votante} conocidos={conocidos} />
+              )}
               <button
                 type="button"
                 onClick={() => setAgenteAbierto(true)}

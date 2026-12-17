@@ -1,4 +1,6 @@
 import { connection } from "next/server";
+import { autorizarApi } from "@/lib/auth";
+import { normalizarVotante } from "@/lib/ranking";
 import { claveVoto, validarVoto } from "@/lib/votes";
 import type { VotoRegistro } from "@/lib/types";
 
@@ -57,6 +59,8 @@ async function leerRemotos(cfg: { url: string; token: string }): Promise<VotoReg
 
 export async function GET() {
   await connection();
+  const auth = await autorizarApi();
+  if (auth instanceof Response) return auth;
   const cfg = config();
   if (!cfg) return Response.json({ compartido: false });
   try {
@@ -68,6 +72,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const auth = await autorizarApi();
+  if (auth instanceof Response) return auth;
   const cfg = config();
   if (!cfg) return Response.json({ compartido: false }, { status: 501 });
 
@@ -81,10 +87,13 @@ export async function POST(request: Request) {
   if (!Array.isArray(lista)) {
     return Response.json({ error: "Se espera { votos: [...] }" }, { status: 400 });
   }
+  const miNombre = auth.usuario ? normalizarVotante(auth.usuario.nombre) : null;
   const entrantes = lista
     .slice(0, MAX_VOTOS)
     .map(validarVoto)
-    .filter((v): v is VotoRegistro => v !== null);
+    .filter((v): v is VotoRegistro => v !== null)
+    // Con sesión, cada persona sólo puede guardar sus propios votos.
+    .filter((v) => miNombre === null || normalizarVotante(v.votante) === miNombre);
 
   try {
     // Gana el voto más reciente por votante y propuesta.
@@ -109,6 +118,8 @@ export async function POST(request: Request) {
 
 /** Borra todos los votos compartidos. Exige COMITE_ADMIN_CODE configurado y enviado. */
 export async function DELETE(request: Request) {
+  const auth = await autorizarApi();
+  if (auth instanceof Response) return auth;
   const cfg = config();
   if (!cfg) return Response.json({ compartido: false }, { status: 501 });
   const admin = process.env.COMITE_ADMIN_CODE;
