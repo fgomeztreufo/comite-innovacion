@@ -13,6 +13,7 @@ import { normalizar } from "@/lib/text";
 import { VERTICAL_INTERNA, VERTICAL_PRODUCTO } from "@/lib/types";
 import AgentPanel from "./AgentPanel";
 import KpiBar from "./KpiBar";
+import Onboarding from "./Onboarding";
 import RankingView from "./RankingView";
 import VoteCard from "./VoteCard";
 import VoterSelector from "./VoterSelector";
@@ -31,6 +32,7 @@ export default function ComiteApp() {
   const [busqueda, setBusqueda] = useState("");
   const [soloPendientes, setSoloPendientes] = useState(false);
   const [agenteAbierto, setAgenteAbierto] = useState(false);
+  const [guiaManual, setGuiaManual] = useState(false);
 
   // Sincroniza con el almacén compartido (si está configurado) mientras la pestaña está visible.
   useEffect(() => {
@@ -132,6 +134,9 @@ export default function ComiteApp() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <span className={`tag ${estadoSync.clase}`}>{estadoSync.texto}</span>
+              <button type="button" onClick={() => setGuiaManual(true)} className="btn-o btn-sm">
+                Guía
+              </button>
               <VoterSelector votante={votante} conocidos={conocidos} />
               <button
                 type="button"
@@ -253,6 +258,7 @@ export default function ComiteApp() {
       >
         <AgentPanel votos={votos} votante={votante} onCerrar={() => setAgenteAbierto(false)} />
       </div>
+      <Onboarding abiertaManual={guiaManual} onCerrarManual={() => setGuiaManual(false)} />
     </div>
   );
 }
