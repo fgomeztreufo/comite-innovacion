@@ -61,7 +61,10 @@ export default function AgentPanel({ votos, votante, onCerrar }: Props) {
   }, []);
 
   useEffect(() => {
-    fin.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    // En el primer render no se desplaza, para que las acciones rápidas queden a la vista.
+    if (mensajes.length > 1 || cargando) {
+      fin.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
   }, [mensajes, cargando]);
 
   const ctx: AgentContext = { propuestas: PROPUESTAS, votos, votante };
@@ -109,7 +112,7 @@ export default function AgentPanel({ votos, votante, onCerrar }: Props) {
       aria-label="Copiloto agéntico"
       className="flex h-full min-h-0 flex-col border-l border-black bg-white"
     >
-      <header className="flex items-center justify-between gap-2 border-b border-black bg-bg2 px-4 py-3">
+      <header className="flex shrink-0 items-center justify-between gap-2 border-b border-black bg-bg2 px-4 py-3">
         <div>
           <h2 className="titulo-soho text-lg">Copiloto <em>agéntico</em></h2>
           <p className="font-mono text-xs text-muted">Motor activo: {ETIQUETA_ORIGEN[motor].toLowerCase()}</p>
@@ -124,6 +127,7 @@ export default function AgentPanel({ votos, votante, onCerrar }: Props) {
         </button>
       </header>
 
+      <div className="min-h-0 flex-1 overflow-y-auto">
       <div className="grid gap-2 border-b border-black p-3">
         {ACCIONES.map((a) => (
           <button
@@ -138,7 +142,7 @@ export default function AgentPanel({ votos, votante, onCerrar }: Props) {
         ))}
       </div>
 
-      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3" role="log" aria-live="polite">
+      <div className="space-y-3 p-3" role="log" aria-live="polite">
         {mensajes.map((m) =>
           m.role === "user" ? (
             <div key={m.id} className="ml-8 border border-black bg-lima px-3 py-2 text-sm font-medium text-black">
@@ -156,16 +160,17 @@ export default function AgentPanel({ votos, votante, onCerrar }: Props) {
         {cargando && <p className="font-mono text-xs text-muted">Analizando…</p>}
         <div ref={fin} />
       </div>
+      </div>
 
-      <div className="border-t border-black p-3">
-        <div className="mb-2 flex flex-wrap gap-2">
+      <div className="shrink-0 border-t border-black p-3">
+        <div className="mb-2 flex gap-2 overflow-x-auto pb-1">
           {SUGERENCIAS_CHAT.map((s) => (
             <button
               key={s}
               type="button"
               disabled={cargando}
               onClick={() => enviar(s)}
-              className="chip"
+              className="chip shrink-0 whitespace-nowrap"
             >
               {s}
             </button>

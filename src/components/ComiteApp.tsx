@@ -113,8 +113,8 @@ export default function ComiteApp() {
         : { texto: "Conectando…", clase: "!border-line !text-muted" };
 
   return (
-    <div className="flex min-h-screen flex-col xl:h-screen xl:flex-row xl:overflow-hidden">
-      <div className="flex min-w-0 flex-1 flex-col xl:overflow-y-auto">
+    <div className="flex min-h-screen flex-col xl:flex-row">
+      <div className="flex min-w-0 flex-1 flex-col">
         <header className="border-b border-black bg-white">
           <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
             <div className="flex items-center gap-5">
@@ -249,7 +249,7 @@ export default function ComiteApp() {
         aria-hidden
       />
       <div
-        className={`fixed inset-y-0 right-0 z-50 w-full max-w-md xl:static xl:z-auto xl:block xl:w-[26rem] xl:max-w-none xl:shrink-0 ${agenteAbierto ? "block" : "hidden"}`}
+        className={`fixed inset-y-0 right-0 z-50 w-full max-w-md xl:sticky xl:top-0 xl:z-auto xl:block xl:h-dvh xl:w-[26rem] xl:max-w-none xl:shrink-0 xl:self-start ${agenteAbierto ? "block" : "hidden"}`}
       >
         <AgentPanel votos={votos} votante={votante} onCerrar={() => setAgenteAbierto(false)} />
       </div>
