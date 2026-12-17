@@ -64,8 +64,8 @@ function fechaArchivo(): string {
 
 function Barra({ valor }: { valor: number }) {
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200" aria-hidden>
-      <div className="h-full rounded-full bg-indigo-600" style={{ width: `${(valor / 5) * 100}%` }} />
+    <div className="h-2 w-full border border-black bg-white" aria-hidden>
+      <div className="h-full bg-lima" style={{ width: `${(valor / 5) * 100}%` }} />
     </div>
   );
 }
@@ -82,43 +82,43 @@ function SeccionVertical({
   const conVotos = stats.filter((s) => s.n > 0);
   const sinVotos = stats.filter((s) => s.n === 0);
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <header className={`rounded-t-2xl px-5 py-3 ${acento}`}>
-        <h2 className="text-base font-bold">{vertical}</h2>
-        <p className="text-xs opacity-90">
+    <section className="card">
+      <header className={`border-b border-black px-5 py-3 ${acento}`}>
+        <h2 className="text-lg font-bold tracking-tight">{vertical}</h2>
+        <p className="font-mono text-xs">
           {conVotos.length} de {stats.length} con votos
         </p>
       </header>
       {conVotos.length === 0 ? (
-        <p className="px-5 py-6 text-sm text-slate-600">Aún no hay votos en esta vertical.</p>
+        <p className="px-5 py-6 text-sm text-muted">Aún no hay votos en esta vertical.</p>
       ) : (
-        <ol className="divide-y divide-slate-100">
+        <ol className="divide-y divide-line">
           {conVotos.map((s) => (
             <li key={s.propuesta.id} className="grid grid-cols-[2.5rem_1fr] gap-3 px-5 py-3 sm:grid-cols-[2.5rem_1fr_11rem]">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white">
+              <span className="flex h-9 w-9 items-center justify-center bg-black font-mono text-sm font-bold text-white">
                 {s.posicionVertical}
               </span>
               <div className="min-w-0">
-                <p className="font-semibold leading-snug text-slate-900">
-                  <span className="text-slate-600">ID {s.propuesta.id} · </span>
+                <p className="font-semibold leading-snug text-black">
+                  <span className="font-mono text-xs font-normal text-muted">ID {s.propuesta.id} · </span>
                   {s.propuesta.titulo}
                 </p>
-                <p className="mt-0.5 text-xs text-slate-700">
+                <p className="mt-0.5 text-xs text-text">
                   {parseAutor(s.propuesta.autor).nombre} · {s.propuesta.tema}
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                   <ConsensoBadge consenso={s.consenso} />
-                  <span className="text-xs text-slate-700">
+                  <span className="text-xs text-text">
                     {s.altaPrioridad} de prioridad alta · rango {s.min}–{s.max}
                   </span>
                 </div>
               </div>
               <div className="col-span-2 sm:col-span-1">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-xl font-bold text-slate-900">
+                  <span className="text-2xl font-bold tracking-tight text-black">
                     {formatoNumero(s.promedio, 2, true)}
                   </span>
-                  <span className="text-xs text-slate-700">
+                  <span className="font-mono text-xs text-muted">
                     {s.n} {s.n === 1 ? "voto" : "votos"}
                   </span>
                 </div>
@@ -129,15 +129,15 @@ function SeccionVertical({
         </ol>
       )}
       {sinVotos.length > 0 && (
-        <details className="border-t border-slate-100 px-5 py-3 text-sm">
-          <summary className="cursor-pointer font-semibold text-slate-700">
+        <details className="border-t border-line px-5 py-3 text-sm">
+          <summary className="cursor-pointer font-mono text-xs text-black underline underline-offset-2">
             Sin votos ({sinVotos.length})
           </summary>
-          <ul className="mt-2 space-y-1 text-slate-700">
+          <ul className="mt-2 space-y-1 text-text">
             {sinVotos.map((s) => (
               <li key={s.propuesta.id}>
                 <span className="font-semibold">ID {s.propuesta.id}</span> {s.propuesta.titulo}{" "}
-                <span className="text-xs text-slate-600">({s.propuesta.estadoInicial})</span>
+                <span className="text-xs text-muted">({s.propuesta.estadoInicial})</span>
               </li>
             ))}
           </ul>
@@ -221,23 +221,22 @@ export default function RankingView({ stats, votos, sync }: Props) {
     mostrar("Votos locales borrados.");
   }
 
-  const boton =
-    "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-sm hover:bg-slate-50";
+  const boton = "btn-o";
 
   return (
     <div className="space-y-5">
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section className="card p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">Ranking y consenso en vivo</h2>
-            <p className="text-sm text-slate-700">
+            <h2 className="titulo-soho text-2xl">Ranking y consenso <em>en vivo</em></h2>
+            <p className="mt-2 text-sm text-text">
               {totalVotos} {totalVotos === 1 ? "voto" : "votos"} de {totalVotantes}{" "}
               {totalVotantes === 1 ? "votante" : "votantes"}. Orden por promedio y, a igualdad, por
               cantidad de votos.
             </p>
           </div>
           <span
-            className={`rounded-full px-3 py-1 text-xs font-bold ${totalVotantes >= MIN_COMITE ? "bg-emerald-100 text-emerald-900" : "bg-amber-100 text-amber-900"}`}
+            className={`tag ${totalVotantes >= MIN_COMITE ? "!bg-lima" : "!bg-bg3"}`}
           >
             {totalVotantes >= MIN_COMITE
               ? "Mínimo de integrantes alcanzado"
@@ -246,7 +245,7 @@ export default function RankingView({ stats, votos, sync }: Props) {
         </div>
 
         {sync.modo === "local" && (
-          <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-950">
+          <p className="mt-3 border-l-2 border-black bg-bg2 px-3 py-2 text-sm text-text">
             Modo local: este ranking sólo incluye los votos hechos en este navegador. Para
             consolidar al comité, cada integrante descarga su JSON y quien coordina lo importa
             aquí, o se configura el almacén compartido (ver README).
@@ -254,7 +253,7 @@ export default function RankingView({ stats, votos, sync }: Props) {
         )}
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <button type="button" className={`${boton} !border-indigo-700 !bg-indigo-700 !text-white hover:!bg-indigo-800`} onClick={() => copiarTSV("ranking")}>
+          <button type="button" className="btn-g" onClick={() => copiarTSV("ranking")}>
             Copiar para Google Sheets (TSV)
           </button>
           <button type="button" className={boton} onClick={() => copiarTSV("votos")}>
@@ -280,12 +279,12 @@ export default function RankingView({ stats, votos, sync }: Props) {
             onChange={importar}
             aria-label="Importar votos desde JSON"
           />
-          <label className="ml-auto flex items-center gap-2 text-sm text-slate-800">
+          <label className="ml-auto flex items-center gap-2 font-mono text-xs text-black">
             Decimales
             <select
               value={coma ? "coma" : "punto"}
               onChange={(e) => setComa(e.target.value === "coma")}
-              className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"
+              className="field !w-auto !py-1.5"
             >
               <option value="coma">Coma (4,5)</option>
               <option value="punto">Punto (4.5)</option>
@@ -295,24 +294,24 @@ export default function RankingView({ stats, votos, sync }: Props) {
 
         <div className="mt-3 min-h-6 text-sm" aria-live="polite">
           {aviso && (
-            <span className={aviso.error ? "font-semibold text-rose-800" : "font-semibold text-emerald-800"}>
+            <span className={aviso.error ? "bg-pink px-2 py-1 font-semibold text-black" : "bg-lima px-2 py-1 font-semibold text-black"}>
               {aviso.texto}
             </span>
           )}
         </div>
 
-        <div className="mt-2 border-t border-slate-100 pt-3">
+        <div className="mt-2 border-t border-line pt-3">
           {!confirmando ? (
             <button
               type="button"
               onClick={() => setConfirmando(true)}
               disabled={totalVotos === 0 && sync.modo !== "compartido"}
-              className="text-sm font-semibold text-rose-800 hover:underline disabled:cursor-not-allowed disabled:text-slate-400 disabled:no-underline"
+              className="font-mono text-xs text-black underline underline-offset-2 hover:bg-pink disabled:cursor-not-allowed disabled:text-muted disabled:no-underline disabled:hover:bg-transparent"
             >
               Resetear votos de prueba
             </button>
           ) : (
-            <div className="flex flex-wrap items-center gap-2 rounded-lg bg-rose-50 p-3 text-sm text-rose-950">
+            <div className="flex flex-wrap items-center gap-2 border border-black bg-bg2 p-3 text-sm text-black">
               <span className="font-semibold">
                 {sync.modo === "compartido"
                   ? "Esto borra los votos de todo el comité. Ingresa el código de administrador:"
@@ -325,13 +324,13 @@ export default function RankingView({ stats, votos, sync }: Props) {
                   onChange={(e) => setCodigo(e.target.value)}
                   placeholder="Código"
                   aria-label="Código de administrador"
-                  className="rounded-lg border border-rose-300 bg-white px-2 py-1.5 text-sm"
+                  className="field !w-auto !py-1.5"
                 />
               )}
               <button
                 type="button"
                 onClick={confirmarReset}
-                className="rounded-lg bg-rose-700 px-3 py-1.5 font-semibold text-white hover:bg-rose-800"
+                className="btn-g btn-danger btn-sm"
               >
                 Sí, borrar
               </button>
@@ -341,7 +340,7 @@ export default function RankingView({ stats, votos, sync }: Props) {
                   setConfirmando(false);
                   setCodigo("");
                 }}
-                className="rounded-lg border border-rose-300 bg-white px-3 py-1.5 font-semibold"
+                className="btn-o btn-sm"
               >
                 Cancelar
               </button>
@@ -354,12 +353,12 @@ export default function RankingView({ stats, votos, sync }: Props) {
         <SeccionVertical
           vertical={VERTICAL_PRODUCTO}
           stats={stats.filter((s) => s.propuesta.vertical === VERTICAL_PRODUCTO)}
-          acento="bg-indigo-700 text-white"
+          acento="bg-lima text-black"
         />
         <SeccionVertical
           vertical={VERTICAL_INTERNA}
           stats={stats.filter((s) => s.propuesta.vertical === VERTICAL_INTERNA)}
-          acento="bg-teal-700 text-white"
+          acento="bg-bg2 text-black"
         />
       </div>
     </div>

@@ -106,34 +106,37 @@ export default function ComiteApp() {
   const estadoSync =
     sync.modo === "compartido"
       ? sync.error
-        ? { texto: "Compartido: reconectando…", clase: "bg-amber-400 text-slate-900" }
-        : { texto: `Comité sincronizado${sync.ultima ? ` · ${sync.ultima}` : ""}`, clase: "bg-emerald-400 text-slate-900" }
+        ? { texto: "Compartido: reconectando…", clase: "!bg-bg3" }
+        : { texto: `Comité sincronizado${sync.ultima ? ` · ${sync.ultima}` : ""}`, clase: "!bg-lima" }
       : sync.modo === "local"
-        ? { texto: "Modo local: votos sólo en este navegador", clase: "bg-amber-400 text-slate-900" }
-        : { texto: "Conectando…", clase: "bg-slate-600 text-white" };
+        ? { texto: "Modo local: votos sólo en este navegador", clase: "!bg-bg3" }
+        : { texto: "Conectando…", clase: "!border-line !text-muted" };
 
   return (
     <div className="flex min-h-screen flex-col xl:h-screen xl:flex-row xl:overflow-hidden">
       <div className="flex min-w-0 flex-1 flex-col xl:overflow-y-auto">
-        <header className="bg-slate-900 text-white">
-          <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-indigo-300">
-                Assessment IA 2027
-              </p>
-              <h1 className="text-xl font-bold sm:text-2xl">
-                Comité de Innovación SOHO · Votación y Priorización
-              </h1>
+        <header className="border-b border-black bg-white">
+          <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+            <div className="flex items-center gap-5">
+              <picture>
+                <source media="(max-width: 768px)" srcSet="/soho-logo-compact.svg" />
+                {/* Logo oficial SOHO: no se estira ni se recolorea. */}
+                <img src="/soho-logo.svg" alt="SOHO, Business first, AI Driven." className="h-8 w-auto" />
+              </picture>
+              <div className="border-l border-black pl-5">
+                <p className="slabel">Assessment IA 2027</p>
+                <h1 className="titulo-soho mt-1 text-2xl sm:text-3xl">
+                  <span className="sr-only">SOHO </span>Comité de Innovación <em>Votación y Priorización</em>
+                </h1>
+              </div>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className={`rounded-full px-3 py-1 text-xs font-bold ${estadoSync.clase}`}>
-                {estadoSync.texto}
-              </span>
+              <span className={`tag ${estadoSync.clase}`}>{estadoSync.texto}</span>
               <VoterSelector votante={votante} conocidos={conocidos} />
               <button
                 type="button"
                 onClick={() => setAgenteAbierto(true)}
-                className="rounded-lg bg-indigo-500 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-400 xl:hidden"
+                className="btn-g xl:!hidden"
               >
                 Copiloto
               </button>
@@ -152,7 +155,7 @@ export default function ComiteApp() {
             topInterna={topVertical(stats, VERTICAL_INTERNA)}
           />
 
-          <div className="flex gap-1 rounded-xl bg-slate-200 p-1 text-sm font-semibold" role="tablist" aria-label="Vista">
+          <div className="flex border border-black" role="tablist" aria-label="Vista">
             {(
               [
                 ["votar", "Votar propuestas"],
@@ -165,7 +168,7 @@ export default function ComiteApp() {
                 role="tab"
                 aria-selected={vista === id}
                 onClick={() => setVista(id)}
-                className={`flex-1 rounded-lg px-4 py-2 transition ${vista === id ? "bg-white text-slate-900 shadow-sm" : "text-slate-700 hover:bg-slate-100"}`}
+                className={`flex-1 cursor-pointer px-4 py-3 font-mono text-sm transition-colors ${vista === id ? "bg-lima font-semibold text-black" : "bg-white text-black hover:bg-lima-tint"} ${id === "votar" ? "border-r border-black" : ""}`}
               >
                 {etiqueta}
               </button>
@@ -185,11 +188,7 @@ export default function ComiteApp() {
                       role="tab"
                       aria-selected={filtro === t.id}
                       onClick={() => setFiltro(t.id)}
-                      className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition ${
-                        filtro === t.id
-                          ? "border-slate-900 bg-slate-900 text-white"
-                          : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100"
-                      }`}
+                      className="chip"
                     >
                       {t.etiqueta} ({t.n})
                     </button>
@@ -205,26 +204,26 @@ export default function ComiteApp() {
                     value={busqueda}
                     onChange={(e) => setBusqueda(e.target.value)}
                     placeholder="Buscar por palabra clave, tema o autor"
-                    className="min-w-64 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-500"
+                    className="field min-w-64 flex-1"
                   />
-                  <label className="flex items-center gap-2 text-sm font-medium text-slate-800">
+                  <label className="flex items-center gap-2 font-mono text-xs text-black">
                     <input
                       type="checkbox"
                       checked={soloPendientes}
                       onChange={(e) => setSoloPendientes(e.target.checked)}
                       disabled={!votante}
-                      className="h-4 w-4"
+                      className="h-4 w-4 accent-black"
                     />
                     Solo las que me faltan por votar
                   </label>
-                  <span className="text-sm text-slate-700">
+                  <span className="font-mono text-xs text-muted">
                     {visibles.length} {visibles.length === 1 ? "propuesta" : "propuestas"}
                   </span>
                 </div>
               </div>
 
               {visibles.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-700">
+                <p className="border border-dashed border-black bg-bg2 p-8 text-center text-text">
                   No hay propuestas con estos filtros.
                 </p>
               ) : (
@@ -245,7 +244,7 @@ export default function ComiteApp() {
       </div>
 
       <div
-        className={`fixed inset-0 z-40 bg-slate-900/50 xl:hidden ${agenteAbierto ? "block" : "hidden"}`}
+        className={`fixed inset-0 z-40 bg-black/50 xl:hidden ${agenteAbierto ? "block" : "hidden"}`}
         onClick={() => setAgenteAbierto(false)}
         aria-hidden
       />

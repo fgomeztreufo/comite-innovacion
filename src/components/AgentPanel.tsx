@@ -107,31 +107,31 @@ export default function AgentPanel({ votos, votante, onCerrar }: Props) {
   return (
     <aside
       aria-label="Copiloto agéntico"
-      className="flex h-full min-h-0 flex-col border-l border-slate-200 bg-white"
+      className="flex h-full min-h-0 flex-col border-l border-black bg-white"
     >
-      <header className="flex items-center justify-between gap-2 bg-slate-900 px-4 py-3 text-white">
+      <header className="flex items-center justify-between gap-2 border-b border-black bg-bg2 px-4 py-3">
         <div>
-          <h2 className="text-sm font-bold">Copiloto agéntico</h2>
-          <p className="text-xs text-slate-300">Motor activo: {ETIQUETA_ORIGEN[motor].toLowerCase()}</p>
+          <h2 className="titulo-soho text-lg">Copiloto <em>agéntico</em></h2>
+          <p className="font-mono text-xs text-muted">Motor activo: {ETIQUETA_ORIGEN[motor].toLowerCase()}</p>
         </div>
         <button
           type="button"
           onClick={onCerrar}
-          className="rounded-md px-2 py-1 text-sm font-semibold text-slate-200 hover:bg-slate-700 xl:hidden"
+          className="btn-o btn-sm xl:!hidden"
           aria-label="Cerrar copiloto"
         >
           Cerrar
         </button>
       </header>
 
-      <div className="grid gap-1.5 border-b border-slate-200 p-3">
+      <div className="grid gap-2 border-b border-black p-3">
         {ACCIONES.map((a) => (
           <button
             key={a.id}
             type="button"
             disabled={cargando}
             onClick={() => accion(a.id, a.etiqueta)}
-            className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-left text-sm font-semibold text-indigo-950 transition hover:bg-indigo-100 disabled:opacity-60"
+            className="btn-o !justify-start !text-left !font-sans !text-sm !font-semibold"
           >
             {a.etiqueta}
           </button>
@@ -141,31 +141,31 @@ export default function AgentPanel({ votos, votante, onCerrar }: Props) {
       <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3" role="log" aria-live="polite">
         {mensajes.map((m) =>
           m.role === "user" ? (
-            <div key={m.id} className="ml-8 rounded-xl bg-indigo-700 px-3 py-2 text-sm text-white">
+            <div key={m.id} className="ml-8 border border-black bg-lima px-3 py-2 text-sm font-medium text-black">
               {m.text}
             </div>
           ) : (
-            <div key={m.id} className="mr-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+            <div key={m.id} className="mr-2 border border-black bg-white px-3 py-2">
               <Markdown texto={m.text} />
               {m.origen && (
-                <p className="mt-2 text-[11px] font-medium text-slate-500">{ETIQUETA_ORIGEN[m.origen]}</p>
+                <p className="mt-2 font-mono text-xs text-muted">{ETIQUETA_ORIGEN[m.origen]}</p>
               )}
             </div>
           ),
         )}
-        {cargando && <p className="text-sm text-slate-600">Analizando…</p>}
+        {cargando && <p className="font-mono text-xs text-muted">Analizando…</p>}
         <div ref={fin} />
       </div>
 
-      <div className="border-t border-slate-200 p-3">
-        <div className="mb-2 flex flex-wrap gap-1.5">
+      <div className="border-t border-black p-3">
+        <div className="mb-2 flex flex-wrap gap-2">
           {SUGERENCIAS_CHAT.map((s) => (
             <button
               key={s}
               type="button"
               disabled={cargando}
               onClick={() => enviar(s)}
-              className="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-800 hover:bg-slate-100 disabled:opacity-60"
+              className="chip"
             >
               {s}
             </button>
@@ -187,12 +187,12 @@ export default function AgentPanel({ votos, votante, onCerrar }: Props) {
             onChange={(e) => setTexto(e.target.value)}
             maxLength={1500}
             placeholder="Pregunta sobre propuestas o votos"
-            className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-500"
+            className="field flex-1"
           />
           <button
             type="submit"
             disabled={cargando || !texto.trim()}
-            className="rounded-lg bg-indigo-700 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600"
+            className="btn-g"
           >
             Enviar
           </button>

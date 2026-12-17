@@ -22,13 +22,10 @@ interface Props {
   miVoto: VotoRegistro | undefined;
 }
 
-const COLOR_PUNTAJE: Record<number, string> = {
-  1: "border-rose-300 bg-rose-50 text-rose-900 data-[activo=true]:bg-rose-600 data-[activo=true]:text-white",
-  2: "border-orange-300 bg-orange-50 text-orange-900 data-[activo=true]:bg-orange-500 data-[activo=true]:text-white",
-  3: "border-amber-300 bg-amber-50 text-amber-900 data-[activo=true]:bg-amber-500 data-[activo=true]:text-slate-900",
-  4: "border-emerald-300 bg-emerald-50 text-emerald-900 data-[activo=true]:bg-emerald-600 data-[activo=true]:text-white",
-  5: "border-indigo-300 bg-indigo-50 text-indigo-900 data-[activo=true]:bg-indigo-700 data-[activo=true]:text-white",
-};
+// Escala 1 a 5 en el lenguaje del Design System: cuadrados con borde de 1px.
+// Hover lima, seleccionado negro con texto blanco (alto contraste, sin depender del color).
+const CLASE_PUNTAJE =
+  "border border-black bg-white text-black hover:bg-lima data-[activo=true]:bg-black data-[activo=true]:text-white";
 
 function FormularioVoto({
   propuestaId,
@@ -70,7 +67,7 @@ function FormularioVoto({
 
   return (
     <form onSubmit={enviar} className="space-y-3" aria-label={`Votar propuesta ${propuestaId}`}>
-      <div role="radiogroup" aria-label="Puntaje" className="grid grid-cols-5 gap-1.5">
+      <div role="radiogroup" aria-label="Puntaje" className="grid grid-cols-5 gap-2">
         {ESCALA_PUNTAJE.map((e) => (
           <button
             key={e.valor}
@@ -80,10 +77,10 @@ function FormularioVoto({
             title={e.ayuda}
             data-activo={puntaje === e.valor}
             onClick={() => elegir(e.valor)}
-            className={`flex min-h-14 flex-col items-center justify-center rounded-lg border px-1 py-1.5 text-center transition ${COLOR_PUNTAJE[e.valor]} ${puntaje === e.valor ? "ring-2 ring-offset-1 ring-slate-900" : "hover:brightness-95"}`}
+            className={`flex min-h-14 cursor-pointer flex-col items-center justify-center px-1 py-1.5 text-center transition-colors ${CLASE_PUNTAJE}`}
           >
-            <span className="text-lg font-bold leading-none">{e.valor}</span>
-            <span className="mt-0.5 text-[11px] font-medium leading-tight">{e.etiqueta}</span>
+            <span className="text-xl font-bold leading-none">{e.valor}</span>
+            <span className="mt-1 font-mono text-xs leading-tight">{e.etiqueta}</span>
           </button>
         ))}
       </div>
@@ -102,7 +99,7 @@ function FormularioVoto({
             setGuardado(false);
           }}
           placeholder="Justificación breve (opcional)"
-          className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-500"
+          className="field flex-1"
         />
         <label className="sr-only" htmlFor={`pri-${propuestaId}`}>
           Prioridad
@@ -115,7 +112,7 @@ function FormularioVoto({
             setPrioridadManual(true);
             setGuardado(false);
           }}
-          className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-sm text-slate-900"
+          className="field sm:!w-auto"
         >
           <option value="Alta">Prioridad alta</option>
           <option value="Media">Prioridad media</option>
@@ -127,11 +124,11 @@ function FormularioVoto({
         <button
           type="submit"
           disabled={sinVotante || puntaje === null || sinCambios}
-          className="rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600"
+          className="btn-g"
         >
           {miVoto ? "Actualizar voto" : "Guardar voto"}
         </button>
-        <span className="text-xs text-slate-600" aria-live="polite">
+        <span className="font-mono text-xs text-muted" aria-live="polite">
           {guardado
             ? "Voto guardado"
             : sinVotante
@@ -156,33 +153,31 @@ export default function VoteCard({ stats, votante, miVoto }: Props) {
   return (
     <article
       id={`propuesta-${p.id}`}
-      className={`flex flex-col rounded-2xl border bg-white p-5 shadow-sm ${esCms ? "border-amber-400 ring-1 ring-amber-300" : "border-slate-200"}`}
+      className={`card flex flex-col p-5 ${esCms ? "shadow-[0_0_0_1px_#000]" : ""}`}
     >
       <header className="flex flex-wrap items-center gap-2">
-        <span className="rounded-md bg-slate-900 px-2 py-1 text-xs font-bold tracking-wide text-white">
+        <span className="bg-black px-2 py-1 font-mono text-xs font-semibold text-white">
           ID {p.id}
         </span>
         <VerticalBadge vertical={p.vertical} />
         <EstadoBadge estado={p.estadoInicial} />
         {esCms && (
-          <span className="inline-flex items-center rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-bold text-slate-900">
-            Entrada tardía
-          </span>
+          <span className="tag !bg-lima font-semibold">Entrada tardía</span>
         )}
       </header>
 
-      <p className="mt-3 text-xs font-medium uppercase tracking-wide text-slate-600">{p.tema}</p>
-      <h3 className="mt-1 text-lg font-bold leading-snug text-slate-900">{p.titulo}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-slate-700">{p.descripcion}</p>
+      <p className="slabel mt-4">{p.tema}</p>
+      <h3 className="mt-2 text-xl font-bold leading-tight tracking-tight text-black">{p.titulo}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-text">{p.descripcion}</p>
 
       {esCms && (
-        <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-slate-800">
-          <p className="font-semibold text-amber-950">Ficha técnica</p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
+        <div className="mt-3 border border-black bg-bg2 p-4 text-sm text-text">
+          <p className="font-mono text-xs font-semibold text-black">Ficha técnica</p>
+          <div className="mt-2 flex flex-wrap gap-2">
             {CMS_DETALLE.stack.map((t) => (
               <span
                 key={t}
-                className="rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-slate-900 ring-1 ring-amber-300"
+                className="tag font-semibold"
               >
                 {t}
               </span>
@@ -198,19 +193,19 @@ export default function VoteCard({ stats, votante, miVoto }: Props) {
 
       <dl className="mt-3 space-y-1.5 text-sm">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <dt className="font-semibold text-slate-900">Autor:</dt>
-          <dd className="flex flex-wrap items-center gap-2 text-slate-800">
+          <dt className="font-mono text-xs text-muted">Autor</dt>
+          <dd className="flex flex-wrap items-center gap-2 font-semibold text-black">
             {autor.nombre}
             <RolBadge autor={autor} />
           </dd>
         </div>
         <div>
-          <dt className="inline font-semibold text-slate-900">Enfoque: </dt>
-          <dd className="inline text-slate-800">{p.enfoque}</dd>
+          <dt className="inline font-mono text-xs text-muted">Enfoque </dt>
+          <dd className="inline text-text">{p.enfoque}</dd>
         </div>
         {p.notas && (
-          <div className="rounded-md bg-amber-50 px-2 py-1 text-amber-950">
-            <dt className="inline font-semibold">Nota: </dt>
+          <div className="border-l-2 border-black bg-bg2 px-3 py-2 text-text">
+            <dt className="inline font-mono text-xs text-muted">Nota </dt>
             <dd className="inline">{p.notas}</dd>
           </div>
         )}
@@ -218,7 +213,7 @@ export default function VoteCard({ stats, votante, miVoto }: Props) {
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <PotencialBadge potencial={p.potencial} />
-        <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-800">
+        <span className="tag !bg-bg2">
           {stats.n === 0
             ? "Sin votos"
             : `Promedio ${formatoNumero(stats.promedio, 1, true)} · ${stats.n} ${stats.n === 1 ? "voto" : "votos"}`}
@@ -226,7 +221,7 @@ export default function VoteCard({ stats, votante, miVoto }: Props) {
         {stats.n > 1 && <ConsensoBadge consenso={stats.consenso} />}
       </div>
 
-      <div className="mt-4 border-t border-slate-200 pt-4">
+      <div className="mt-4 border-t border-black pt-4">
         <FormularioVoto
           key={`${votante}|${miVoto?.timestamp ?? "nuevo"}`}
           propuestaId={p.id}
@@ -237,14 +232,14 @@ export default function VoteCard({ stats, votante, miVoto }: Props) {
 
       {comentarios.length > 0 && (
         <details className="mt-3 text-sm">
-          <summary className="cursor-pointer font-semibold text-indigo-800">
+          <summary className="cursor-pointer font-mono text-xs font-semibold text-black underline underline-offset-2">
             Comentarios del comité ({comentarios.length})
           </summary>
           <ul className="mt-2 space-y-1.5">
             {comentarios.map((v) => (
-              <li key={v.id} className="rounded-md bg-slate-50 px-3 py-2 text-slate-800">
+              <li key={v.id} className="bg-bg2 px-3 py-2 text-text">
                 <span className="font-semibold">{v.votante}</span>{" "}
-                <span className="text-slate-600">({etiquetaPuntaje(v.puntaje)})</span>: {v.comentario}
+                <span className="text-muted">({etiquetaPuntaje(v.puntaje)})</span>: {v.comentario}
               </li>
             ))}
           </ul>

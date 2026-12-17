@@ -49,7 +49,7 @@ function resumenVotos(s: PropuestaStats): string {
 
 function linea(s: PropuestaStats): string {
   const p = s.propuesta;
-  return `- **ID ${p.id}** ${p.titulo} — ${parseAutor(p.autor).nombre} · ${p.potencial} · ${resumenVotos(s)}`;
+  return `- **ID ${p.id}** ${p.titulo} · ${parseAutor(p.autor).nombre} · ${p.potencial} · ${resumenVotos(s)}`;
 }
 
 function lineaPropuesta(p: Propuesta, stats: Map<string, PropuestaStats>): string {
@@ -88,7 +88,7 @@ function accionTop(ctx: AgentContext): string {
   const bloque = (lista: PropuestaStats[]) =>
     lista
       .map((s, i) => {
-        const base = `${i + 1}. **ID ${s.propuesta.id}** ${s.propuesta.titulo} — ${parseAutor(s.propuesta.autor).nombre}`;
+        const base = `${i + 1}. **ID ${s.propuesta.id}** ${s.propuesta.titulo} · ${parseAutor(s.propuesta.autor).nombre}`;
         const detalle =
           s.n > 0
             ? `prom. ${num(s.promedio)} con ${s.n} ${s.n === 1 ? "voto" : "votos"}, ${s.altaPrioridad} de prioridad alta, ${s.consenso.toLowerCase()}`

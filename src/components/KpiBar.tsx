@@ -12,6 +12,7 @@ interface Props {
   topInterna: PropuestaStats | null;
 }
 
+// KPIs en grilla con marco de 1px compartido (.hero-stats / .hstat del Design System).
 function Kpi({
   etiqueta,
   valor,
@@ -22,10 +23,10 @@ function Kpi({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">{etiqueta}</p>
-      <div className="mt-1 text-2xl font-bold text-slate-900">{valor}</div>
-      {children && <div className="mt-1 text-xs text-slate-700">{children}</div>}
+    <div className="border-b border-r border-black bg-white p-4">
+      <p className="font-mono text-xs text-muted">{etiqueta}</p>
+      <div className="mt-1 text-4xl font-bold leading-none tracking-tight text-black">{valor}</div>
+      {children && <div className="mt-2 text-xs text-text">{children}</div>}
     </div>
   );
 }
@@ -36,11 +37,11 @@ function TopKpi({ etiqueta, s }: { etiqueta: string; s: PropuestaStats | null })
       etiqueta={etiqueta}
       valor={
         s ? (
-          <span className="text-base leading-tight">
+          <span className="text-xl leading-tight">
             ID {s.propuesta.id} · {formatoNumero(s.promedio, 1, true)}
           </span>
         ) : (
-          <span className="text-base text-slate-600">Sin votos</span>
+          <span className="text-xl text-muted">Sin votos</span>
         )
       }
     >
@@ -58,29 +59,29 @@ function TopKpi({ etiqueta, s }: { etiqueta: string; s: PropuestaStats | null })
 
 export default function KpiBar(p: Props) {
   return (
-    <section aria-label="Indicadores" className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+    <section
+      aria-label="Indicadores"
+      className="grid grid-cols-2 border-l border-t border-black lg:grid-cols-5"
+    >
       <Kpi etiqueta="Propuestas" valor={p.total}>
         2 verticales estratégicas
       </Kpi>
       <Kpi etiqueta="Preseleccionadas" valor={p.preseleccionadas}>
-        <span className="inline-flex rounded-full bg-amber-400 px-2 py-0.5 font-semibold text-slate-900">
-          CMS Multivertical · entrada tardía
-        </span>
+        <span className="tag !whitespace-normal !bg-lima">CMS Multivertical · entrada tardía</span>
       </Kpi>
       <Kpi
         etiqueta="Votos tuyos / comité"
         valor={
           <>
             {p.misVotos}
-            <span className="text-slate-500"> / </span>
+            <span className="font-light text-muted"> / </span>
             {p.totalVotos}
           </>
         }
       >
-        <span
-          className={`font-semibold ${p.totalVotantes >= MIN_COMITE ? "text-emerald-800" : "text-amber-800"}`}
-        >
+        <span className="font-semibold">
           {p.totalVotantes} de {MIN_COMITE}+ integrantes han votado
+          {p.totalVotantes >= MIN_COMITE ? "" : " (preliminar)"}
         </span>
       </Kpi>
       <TopKpi etiqueta="Top Producto" s={p.topProducto} />

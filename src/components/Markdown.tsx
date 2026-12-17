@@ -5,7 +5,7 @@ function inline(texto: string, clave: string): ReactNode[] {
   const partes = texto.split(/(\*\*[^*]+\*\*)/g);
   return partes.map((p, i) =>
     p.startsWith("**") && p.endsWith("**") && p.length > 4 ? (
-      <strong key={`${clave}-${i}`} className="font-semibold text-slate-900">
+      <strong key={`${clave}-${i}`} className="font-semibold text-black">
         {p.slice(2, -2)}
       </strong>
     ) : (
@@ -45,25 +45,25 @@ function parsear(md: string): Bloque[] {
 export default function Markdown({ texto }: { texto: string }) {
   const bloques = parsear(texto);
   return (
-    <div className="space-y-2 text-sm leading-relaxed text-slate-700">
+    <div className="space-y-2 text-sm leading-relaxed text-text">
       {bloques.map((b, i) => {
         const k = `b${i}`;
         switch (b.tipo) {
           case "h2":
             return (
-              <h3 key={k} className="pt-1 text-base font-bold text-slate-900">
+              <h3 key={k} className="pt-1 text-base font-bold tracking-tight text-black">
                 {inline(b.texto, k)}
               </h3>
             );
           case "h3":
             return (
-              <h4 key={k} className="pt-1 text-sm font-bold text-indigo-900">
+              <h4 key={k} className="pt-1 font-mono text-xs font-semibold text-black">
                 {inline(b.texto, k)}
               </h4>
             );
           case "em":
             return (
-              <p key={k} className="rounded-md bg-amber-50 px-2 py-1 text-amber-900">
+              <p key={k} className="border-l-2 border-black bg-bg2 px-2 py-1 text-text">
                 {inline(b.texto, k)}
               </p>
             );
@@ -75,7 +75,7 @@ export default function Markdown({ texto }: { texto: string }) {
                 {b.items.map((it, j) => (
                   <li
                     key={`${k}-${j}`}
-                    className="relative pl-4 before:absolute before:left-0 before:top-2 before:h-1.5 before:w-1.5 before:rounded-full before:bg-slate-400"
+                    className="relative pl-4 before:absolute before:left-0 before:top-2 before:h-1.5 before:w-1.5 before:bg-black"
                     style={{ marginLeft: it.nivel * 14 }}
                   >
                     {inline(it.texto, `${k}-${j}`)}
